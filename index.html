@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dark VITRA - Cyber operations, extortion response and recovery of compromised devices.">
+    <meta name="keywords" content="Cyber Security, Penetration Testing, Extortion Response, Device Forensics">
+    <meta name="author" content="Ebrahim Hossam">
+    <title>Dark VITRA | Cyber Operations & Extortion Response</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- SVG Favicon Logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230D1117'/><path d='M25 30 L45 70 L65 30 L85 70' stroke='%231F6FEB' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='85' cy='30' r='5' fill='%2358A6FF'/></svg>">
+</head>
+<body>
+
+    <a class="skip-link" href="#cybersecurity" data-i18n="skip_to_content">Skip to content</a>
+
+    <!-- Custom Cursor Canvas (Desktop) -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader-wrapper">
+        <div class="loader-content">
+            <svg class="loader-logo" viewBox="0 0 100 100" width="80" height="80">
+                <rect width="100" height="100" rx="20" fill="#08070A"/>
+                <path d="M25 30 L45 70 L65 30 L85 70" stroke="#B3121F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <circle cx="85" cy="30" r="5" fill="#FF4D4D"/>
+            </svg>
+            <div class="loader-text">DARK VITRA <span class="accent-code">// NIGHT ENGINE</span></div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Global Navigation -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <a href="#home" class="brand-logo" aria-label="Dark VITRA Home">
+                <svg viewBox="0 0 100 100" width="36" height="36" class="logo-svg">
+                    <rect width="100" height="100" rx="20" fill="#141013" stroke="#2C2126" stroke-width="2"/>
+                    <path d="M25 30 L45 70 L65 30 L85 70" stroke="#B3121F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="85" cy="30" r="6" fill="#FF4D4D"/>
+                </svg>
+                <span class="brand-text">Dark VITRA<span class="brand-dot">.</span></span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
+                <a href="#cybersecurity" class="nav-link" data-i18n="nav_cybersecurity">Cyber Security</a>
+                <a href="#modules" class="nav-link" data-i18n="nav_modules">Modules</a>
+                <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+            </nav>
+
+            <div class="nav-meta">
+                <div class="lang-selector-wrapper" id="lang-selector" data-active="en">
+                    <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language selector">
+                        <span class="lang-flag" data-lang="en"><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#012169"/><path d="M0 0l20 14M20 0L0 14" stroke="#FFFFFF" stroke-width="2.8"/><path d="M0 0l20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.3"/><path d="M10 0v14M0 7h20" stroke="#FFFFFF" stroke-width="4.6"/><path d="M10 0v14M0 7h20" stroke="#C8102E" stroke-width="2.6"/></svg></span>
+                        <span class="lang-flag" data-lang="es"><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/><path d="M4.6 5.6h1.6v2.8H4.6z" fill="#AA151B" opacity="0.85"/><path d="M4.9 5.2h1v0.5h-1z" fill="#F1BF00"/><circle cx="5.4" cy="6.1" r="0.55" fill="#F1BF00"/></svg></span>
+                        <span class="lang-flag" data-lang="ar"><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#CE1126"/><rect y="4.66" width="20" height="4.68" fill="#FFFFFF"/><rect y="9.34" width="20" height="4.66" fill="#000000"/><path d="M10 5.2c1 0 1.7.7 1.9 1.4l-.6.1c-.2-.5-.7-.9-1.3-.9s-1.1.4-1.3.9l-.6-.1c.2-.7.9-1.4 1.9-1.4z" fill="#C09300"/><rect x="9.5" y="6.7" width="1" height="1.9" rx="0.3" fill="#C09300"/></svg></span>
+                        <span class="lang-label" id="lang-label">English</span>
+                        <svg class="lang-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="Language">
+                            <li role="option" tabindex="-1" data-lang="en" aria-selected="true">
+                                <span class="lang-flag lang-flag--menu"><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#012169"/><path d="M0 0l20 14M20 0L0 14" stroke="#FFFFFF" stroke-width="2.8"/><path d="M0 0l20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.3"/><path d="M10 0v14M0 7h20" stroke="#FFFFFF" stroke-width="4.6"/><path d="M10 0v14M0 7h20" stroke="#C8102E" stroke-width="2.6"/></svg></span>
+                                <span>English</span>
+                            </li>
+                            <li role="option" tabindex="-1" data-lang="es" aria-selected="false">
+                                <span class="lang-flag lang-flag--menu"><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/><path d="M4.6 5.6h1.6v2.8H4.6z" fill="#AA151B" opacity="0.85"/><path d="M4.9 5.2h1v0.5h-1z" fill="#F1BF00"/><circle cx="5.4" cy="6.1" r="0.55" fill="#F1BF00"/></svg></span>
+                                <span>Español</span>
+                            </li>
+                            <li role="option" tabindex="-1" data-lang="ar" aria-selected="false">
+                                <span class="lang-flag lang-flag--menu"><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect width="20" height="14" fill="#CE1126"/><rect y="4.66" width="20" height="4.68" fill="#FFFFFF"/><rect y="9.34" width="20" height="4.66" fill="#000000"/><path d="M10 5.2c1 0 1.7.7 1.9 1.4l-.6.1c-.2-.5-.7-.9-1.3-.9s-1.1.4-1.3.9l-.6-.1c.2-.7.9-1.4 1.9-1.4z" fill="#C09300"/><rect x="9.5" y="6.7" width="1" height="1.9" rx="0.3" fill="#C09300"/></svg></span>
+                                <span>العربية</span>
+                            </li>
+                    </ul>
+                </div>
+                <span class="developer-credit">By: Ebrahim Hossam</span>
+                <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-container container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        <span data-i18n="hero_badge">Offensive Security & Extortion Response</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span data-i18n="hero_title_1">Quiet Systems.</span><br>
+                        <span class="gradient-text" data-i18n="hero_title_2">Loud Consequences.</span>
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="hero_subtitle">Dark VITRA is the night shift of the studio: intrusion testing, recovery of compromised devices and extortion response, run by people who read an attack before it lands.</p>
+                    <div class="hero-actions">
+                        <a href="#cybersecurity" class="btn btn-primary" data-i18n="cta_explore">Enter the Dark</a>
+                        <a href="#about" class="btn btn-secondary" data-i18n="cta_architecture">How We Work</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="code-terminal-card">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">nightfall.log</span>
+                        </div>
+                        <pre class="terminal-body"><code><span class="token-keyword">$</span> dark-vitra <span class="token-string">--case 0417 --quiet</span>
+
+<span class="token-class">[scope]</span>    1 device &middot; 1 network &middot; 1 owner
+<span class="token-class">[mirror]</span>   detected ............ <span class="token-string">traced</span>
+<span class="token-class">[access]</span>   cut ................. <span class="token-string">done</span>
+<span class="token-class">[evidence]</span> sealed .............. <span class="token-string">4 items</span>
+<span class="token-class">[note]</span>     they know we were here</code></pre>
+                        <div class="terminal-footer">
+                            <span class="status-indicator"></span> CHANNEL: ENCRYPTED / NO LOGS
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Ribbon -->
+            <div class="stats-ribbon">
+                <div class="container stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="99.99" data-suffix="%" data-decimals="2">0%</div>
+                        <div class="stat-label" data-i18n="stat_uptime">Uptime Under Fire</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="0" data-suffix="">0</div>
+                        <div class="stat-label" data-i18n="stat_vuln">Concessions to Extortionists</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="250" data-suffix="+">0+</div>
+                        <div class="stat-label" data-i18n="stat_deployments">Devices Recovered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="24" data-suffix="/7">0/7</div>
+                        <div class="stat-label" data-i18n="stat_code">Night Watch</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cyber Security Section -->
+        <section id="cybersecurity" class="services-section bg-darker">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">// 01. DEFENSIVE & OFFENSIVE OPERATIONS</div>
+                    <h2 class="section-title" data-i18n="cyber_title">Cyber Operations</h2>
+                    <p class="section-description" data-i18n="cyber_desc">We find the hole before someone else does, and close it while they are still looking.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="service-card cyber-card reveal has-media" data-service-id="wifi-testing">
+                        <div class="card-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="Wireless signal arcs with a padlock">
+                                <defs>
+                                    <linearGradient id="s6-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="s6-glow" cx="50%" cy="32%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.34"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="s6-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#s6-bg)"/>
+                                <rect width="320" height="200" fill="url(#s6-grid)"/>
+                                <rect width="320" height="200" fill="url(#s6-glow)"/>
+                                
+                                <path d="M114 106a64 64 0 0 1 92 0" fill="none" stroke="#FF4D4D" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+                                <path d="M128 118a46 46 0 0 1 64 0" fill="none" stroke="#FF4D4D" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+                                <path d="M142 130a28 28 0 0 1 36 0" fill="none" stroke="#FF4D4D" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="160" cy="142" r="5" fill="#FF4D4D"/>
+                                <rect x="216" y="86" width="42" height="36" rx="8" fill="#08070A" stroke="#FF3B3B" stroke-width="2"/>
+                                <path d="M226 86v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#FF3B3B" stroke-width="2.2"/>
+                                <circle cx="237" cy="102" r="3.6" fill="#FF3B3B"/>
+                                <rect x="235" y="104" width="4" height="9" rx="2" fill="#FF3B3B"/>
+                                <path d="M84 150h152" stroke="#2C2126" stroke-width="2" opacity="0.7"/>
+                                <circle cx="252" cy="148" r="2.4" fill="#FF7A45" opacity="0.8"/>
+                                <circle cx="64" cy="70" r="2" fill="#FF4D4D" opacity="0.5"/>
+                            </svg>
+                            <div class="card-icon card-icon--badge"><svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_wifi_security">Wireless Interception</h3>
+                        <p class="card-text" data-i18n="srv_wifi_security_desc">Every network in range is already talking to someone. We listen, map who is on yours, and show you how far a stranger gets from the street.</p>
+                        <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                    </div>
+
+                    <div class="service-card cyber-card reveal has-media" data-service-id="vulnerability-assessment">
+                        <div class="card-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A magnifier over a grid finding a flagged cell">
+                                <defs>
+                                    <linearGradient id="s7-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="s7-glow" cx="50%" cy="32%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.34"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="s7-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#s7-bg)"/>
+                                <rect width="320" height="200" fill="url(#s7-grid)"/>
+                                <rect width="320" height="200" fill="url(#s7-glow)"/>
+                                
+                                <circle cx="146" cy="96" r="42" fill="rgba(179,18,31,0.08)" stroke="#FF4D4D" stroke-width="3"/>
+                                <path d="M176 126l24 24" stroke="#FF4D4D" stroke-width="6" stroke-linecap="round"/>
+                                <rect x="118" y="68" width="10" height="10" rx="2" fill="#2C2126"/>
+                                <rect x="134" y="68" width="10" height="10" rx="2" fill="#2C2126"/>
+                                <rect x="150" y="68" width="10" height="10" rx="2" fill="#2C2126"/>
+                                <rect x="118" y="84" width="10" height="10" rx="2" fill="#2C2126"/>
+                                <rect x="134" y="84" width="10" height="10" rx="2" fill="#FF2D2D"/>
+                                <rect x="150" y="84" width="10" height="10" rx="2" fill="#2C2126"/>
+                                <rect x="118" y="100" width="10" height="10" rx="2" fill="#2C2126"/>
+                                <rect x="134" y="100" width="10" height="10" rx="2" fill="#2C2126"/>
+                                <rect x="150" y="100" width="10" height="10" rx="2" fill="#2C2126"/>
+                                <circle cx="248" cy="64" r="14" fill="rgba(255,45,45,0.14)" stroke="#FF2D2D" stroke-width="2"/>
+                                <path d="M248 57v8" stroke="#FF2D2D" stroke-width="2.6" stroke-linecap="round"/>
+                                <circle cx="248" cy="70" r="1.7" fill="#FF2D2D"/>
+                                <circle cx="52" cy="150" r="2.2" fill="#FF4D4D" opacity="0.5"/>
+                            </svg>
+                            <div class="card-icon card-icon--badge"><svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_vulnerability">Vulnerability Mapping</h3>
+                        <p class="card-text" data-i18n="srv_vulnerability_desc">A full map of every way in: open services, weak credentials, stale software. Ranked by what a real attacker reaches for first, not by a scanner score.</p>
+                        <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                    </div>
+
+                    <div class="service-card cyber-card reveal has-media" data-service-id="website-protection">
+                        <div class="card-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A browser window behind a verified shield">
+                                <defs>
+                                    <linearGradient id="s8-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="s8-glow" cx="50%" cy="32%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.34"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="s8-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#s8-bg)"/>
+                                <rect width="320" height="200" fill="url(#s8-grid)"/>
+                                <rect width="320" height="200" fill="url(#s8-glow)"/>
+                                
+                                <rect x="34" y="46" width="176" height="108" rx="10" fill="#08070A" stroke="#3A2A2E" stroke-width="2"/>
+                                <path d="M34 68h176" stroke="#2C2126" stroke-width="2"/>
+                                <circle cx="48" cy="57" r="3.2" fill="#FF2D2D" opacity="0.8"/>
+                                <circle cx="59" cy="57" r="3.2" fill="#FF7A45" opacity="0.8"/>
+                                <circle cx="70" cy="57" r="3.2" fill="#FF3B3B" opacity="0.8"/>
+                                <rect x="46" y="80" width="70" height="7" rx="3.5" fill="#B3121F" opacity="0.8"/>
+                                <rect x="46" y="94" width="96" height="6" rx="3" fill="#2C2126"/>
+                                <rect x="46" y="106" width="76" height="6" rx="3" fill="#2C2126"/>
+                                <rect x="46" y="118" width="52" height="6" rx="3" fill="#2C2126"/>
+                                <path d="M46 134h28M82 134h28M118 134h28" stroke="#FF2D2D" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M248 70l28 11v24c0 18-13 28-28 36-15-8-28-18-28-36V81z" fill="rgba(255,59,59,0.14)" stroke="#FF3B3B" stroke-width="2.5"/>
+                                <path d="M236 106l8 9 17-18" fill="none" stroke="#FF3B3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="card-icon card-icon--badge"><svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_protection">Perimeter Hardening</h3>
+                        <p class="card-text" data-i18n="srv_protection_desc">Walls, rate limits and filters that make your site boring to attack: nothing to take, nothing to break, nothing to brag about.</p>
+                        <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                    </div>
+
+                    <div class="service-card cyber-card reveal has-media" data-service-id="penetration-testing">
+                        <div class="card-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A target with an incoming arrow">
+                                <defs>
+                                    <linearGradient id="s9-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="s9-glow" cx="50%" cy="32%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.34"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="s9-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#s9-bg)"/>
+                                <rect width="320" height="200" fill="url(#s9-grid)"/>
+                                <rect width="320" height="200" fill="url(#s9-glow)"/>
+                                
+                                <circle cx="140" cy="100" r="48" fill="none" stroke="#2C2126" stroke-width="2"/>
+                                <circle cx="140" cy="100" r="31" fill="none" stroke="#B3121F" stroke-width="2" opacity="0.7"/>
+                                <circle cx="140" cy="100" r="15" fill="rgba(179,18,31,0.2)" stroke="#FF4D4D" stroke-width="2"/>
+                                <circle cx="140" cy="100" r="4" fill="#FF4D4D"/>
+                                <path d="M140 40v16M140 144v16M80 100h16M184 100h16" stroke="#2C2126" stroke-width="2"/>
+                                <path d="M206 166l34-34" stroke="#FF2D2D" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M162 122l16 2-14 14z" fill="#FF2D2D"/>
+                                <path d="M212 74l4 4M224 62l4 4" stroke="#9A8689" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <div class="card-icon card-icon--badge"><svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></div>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_pentest">Intrusion Testing</h3>
+                        <p class="card-text" data-i18n="srv_pentest_desc">We come at you the way the quiet ones do: no warning, no noise, and a report at the end that reads like a confession.</p>
+                        <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extended Modules -->
+        <section id="modules" class="services-section modules-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag" data-i18n="mod_tag">// 02. QUIET WORK</div>
+                    <h2 class="section-title" data-i18n="mod_title">Night Modules</h2>
+                    <p class="section-description" data-i18n="mod_desc">Five engagements we take between the loud jobs. Each one ends with a written report and a list of what was taken, or what nearly was.</p>
+                </div>
+
+                <div class="modules-grid">
+                    <article class="service-card module-card reveal" data-service-id="mobile-security">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A phone screen under review with a verified shield over it">
+                                <defs>
+                                    <linearGradient id="m1-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="m1-glow" cx="50%" cy="28%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.42"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m1-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m1-bg)"/>
+                                <rect width="320" height="200" fill="url(#m1-grid)"/>
+                                <rect width="320" height="200" fill="url(#m1-glow)"/>
+                                <rect x="112" y="26" width="96" height="148" rx="18" fill="#08070A" stroke="#3A2A2E" stroke-width="2"/>
+                                <rect x="121" y="40" width="78" height="120" rx="9" fill="#141013" stroke="#1C1619"/>
+                                <rect x="131" y="54" width="46" height="5" rx="2.5" fill="#B3121F" opacity="0.85"/>
+                                <rect x="131" y="66" width="58" height="5" rx="2.5" fill="#2C2126"/>
+                                <rect x="131" y="78" width="34" height="5" rx="2.5" fill="#2C2126"/>
+                                <rect x="131" y="146" width="58" height="5" rx="2.5" fill="#2C2126"/>
+                                <path d="M160 90l23 9v19c0 15-11 23-23 29-12-6-23-14-23-29v-19z" fill="rgba(255,59,59,0.14)" stroke="#FF3B3B" stroke-width="2"/>
+                                <path d="M150 118l7 8 15-16" fill="none" stroke="#FF3B3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="252" cy="52" r="3" fill="#FF4D4D" opacity="0.8"/>
+                                <circle cx="66" cy="150" r="2.5" fill="#FF4D4D" opacity="0.55"/>
+                                <circle cx="256" cy="152" r="2" fill="#FF3B3B" opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-01</span>
+                            <h3 class="card-title" data-i18n="mod_1_title">Mobile Compromise Review</h3>
+                            <p class="card-text" data-i18n="mod_1_desc">What your phone has been doing without asking: permissions, background traffic, hidden profiles. We take it apart and tell you who was watching.</p>
+                            <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                        </div>
+                    </article>
+
+                    <article class="service-card module-card reveal" data-service-id="data-recovery">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="Lost photos being recovered into an encrypted backup">
+                                <defs>
+                                    <linearGradient id="m2-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="m2-glow" cx="35%" cy="30%" r="65%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.38"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m2-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m2-bg)"/>
+                                <rect width="320" height="200" fill="url(#m2-grid)"/>
+                                <rect width="320" height="200" fill="url(#m2-glow)"/>
+                                <g transform="rotate(-8 96 108)">
+                                    <rect x="44" y="72" width="104" height="74" rx="7" fill="#141013" stroke="#2C2126" stroke-width="2"/>
+                                    <circle cx="66" cy="92" r="7" fill="#B3121F" opacity="0.7"/>
+                                    <path d="M52 134l26-26 20 20 14-13 20 19" fill="none" stroke="#FF4D4D" stroke-width="2.5" stroke-linejoin="round"/>
+                                </g>
+                                <g transform="rotate(6 104 96)">
+                                    <rect x="52" y="58" width="104" height="74" rx="7" fill="#08070A" stroke="#3A2A2E" stroke-width="2"/>
+                                    <circle cx="74" cy="78" r="7" fill="#FF3B3B" opacity="0.75"/>
+                                    <path d="M60 120l26-26 20 20 14-13 20 19" fill="none" stroke="#FF3B3B" stroke-width="2.5" stroke-linejoin="round"/>
+                                </g>
+                                <path d="M172 84a26 26 0 0 1 34-6" fill="none" stroke="#B3121F" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M170 104h32" fill="none" stroke="#B3121F" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M198 96l12 8-12 8z" fill="#B3121F"/>
+                                <rect x="232" y="86" width="46" height="40" rx="8" fill="#08070A" stroke="#FF4D4D" stroke-width="2"/>
+                                <path d="M244 86v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#FF4D4D" stroke-width="2.5"/>
+                                <circle cx="255" cy="104" r="4" fill="#FF4D4D"/>
+                                <rect x="253" y="106" width="4" height="9" rx="2" fill="#FF4D4D"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-02</span>
+                            <h3 class="card-title" data-i18n="mod_2_title">Data Recovery & Cold Storage</h3>
+                            <p class="card-text" data-i18n="mod_2_desc">Deleted is not gone. We pull back what was erased, then move the rest somewhere no one is looking.</p>
+                            <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                        </div>
+                    </article>
+
+                    <article class="service-card module-card reveal" data-service-id="link-analysis">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A suspicious link traced to a warning marker">
+                                <defs>
+                                    <linearGradient id="m3-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="m3-glow" cx="60%" cy="35%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.38"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m3-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m3-bg)"/>
+                                <rect width="320" height="200" fill="url(#m3-grid)"/>
+                                <rect width="320" height="200" fill="url(#m3-glow)"/>
+                                <rect x="40" y="46" width="186" height="116" rx="10" fill="#08070A" stroke="#3A2A2E" stroke-width="2"/>
+                                <path d="M40 70h186" stroke="#2C2126" stroke-width="2"/>
+                                <circle cx="54" cy="58" r="3.5" fill="#FF2D2D" opacity="0.8"/>
+                                <circle cx="66" cy="58" r="3.5" fill="#FF7A45" opacity="0.8"/>
+                                <circle cx="78" cy="58" r="3.5" fill="#FF3B3B" opacity="0.8"/>
+                                <rect x="94" y="52" width="120" height="12" rx="6" fill="#141013" stroke="#2C2126"/>
+                                <path d="M102 58h44" stroke="#FF4D4D" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+                                <path d="M152 58h22" stroke="#FF7A45" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+                                <path d="M180 54v8" stroke="#FF7A45" stroke-width="2.5" stroke-linecap="round"/>
+                                <rect x="56" y="84" width="66" height="7" rx="3.5" fill="#1C1619"/>
+                                <rect x="56" y="100" width="104" height="7" rx="3.5" fill="#1C1619"/>
+                                <rect x="56" y="116" width="84" height="7" rx="3.5" fill="#1C1619"/>
+                                <rect x="56" y="132" width="52" height="7" rx="3.5" fill="#B3121F" opacity="0.7"/>
+                                <path d="M264 62l30 52h-60z" fill="rgba(255,122,69,0.16)" stroke="#FF7A45" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M264 80v15" stroke="#FF7A45" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="264" cy="103" r="2.8" fill="#FF7A45"/>
+                                <circle cx="38" cy="176" r="2.2" fill="#FF4D4D" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-03</span>
+                            <h3 class="card-title" data-i18n="mod_3_title">Hostile Link Analysis</h3>
+                            <p class="card-text" data-i18n="mod_3_desc">Send us the link you were afraid to open. We open it inside a cage and tell you what it wanted.</p>
+                            <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                        </div>
+                    </article>
+
+                    <article class="service-card module-card reveal" data-service-id="ransomware-defense">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A padlock holding against a flat heartbeat line">
+                                <defs>
+                                    <linearGradient id="m4-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="m4-glow" cx="50%" cy="35%" r="60%">
+                                        <stop offset="0" stop-color="#FF3B3B" stop-opacity="0.22"/>
+                                        <stop offset="1" stop-color="#FF3B3B" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m4-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m4-bg)"/>
+                                <rect width="320" height="200" fill="url(#m4-grid)"/>
+                                <rect width="320" height="200" fill="url(#m4-glow)"/>
+                                <path d="M24 128h56l14-30 18 62 16-40 12 8h34" fill="none" stroke="#FF3B3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M214 128h34l14-30 16 62 14-40 10 8h24" fill="none" stroke="#B3121F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+                                <rect x="140" y="94" width="56" height="48" rx="10" fill="#08070A" stroke="#FF4D4D" stroke-width="2.5"/>
+                                <path d="M152 94V82a16 16 0 0 1 32 0v12" fill="none" stroke="#FF4D4D" stroke-width="2.5"/>
+                                <circle cx="168" cy="114" r="5" fill="#FF4D4D"/>
+                                <rect x="165.5" y="116" width="5" height="12" rx="2.5" fill="#FF4D4D"/>
+                                <path d="M150 152h36" stroke="#FF3B3B" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-04</span>
+                            <h3 class="card-title" data-i18n="mod_4_title">Ransomware Response</h3>
+                            <p class="card-text" data-i18n="mod_4_desc">When the screen is already locked, we do not negotiate. Cold backups, restored access, and a record of who did it.</p>
+                            <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                        </div>
+                    </article>
+
+                    <article class="service-card module-card reveal" data-service-id="integrity-audit">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="Game files checked against their expected signatures">
+                                <defs>
+                                    <linearGradient id="m5-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="m5-glow" cx="42%" cy="32%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.36"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m5-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m5-bg)"/>
+                                <rect width="320" height="200" fill="url(#m5-grid)"/>
+                                <rect width="320" height="200" fill="url(#m5-glow)"/>
+                                <path d="M74 84h72a30 30 0 0 1 28 20l10 30a11 11 0 0 1-19 9l-14-17H79l-14 17a11 11 0 0 1-19-9l10-30a30 30 0 0 1 18-20z" fill="#08070A" stroke="#3A2A2E" stroke-width="2.5"/>
+                                <path d="M88 102v16M80 110h16" stroke="#FF4D4D" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="130" cy="108" r="4" fill="#FF3B3B"/>
+                                <circle cx="142" cy="118" r="4" fill="#FF4D4D"/>
+                                <g font-family="Fira Code, monospace" font-size="13" fill="#9A8689">
+                                    <text x="196" y="86">1010</text>
+                                    <text x="196" y="106">0110</text>
+                                    <text x="196" y="126">1101</text>
+                                </g>
+                                <path d="M196 138h64" stroke="#2C2126" stroke-width="2"/>
+                                <path d="M232 150l10 10 18-20" fill="none" stroke="#FF3B3B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="278" cy="58" r="2.5" fill="#FF4D4D" opacity="0.6"/>
+                                <circle cx="46" cy="150" r="2" fill="#FF4D4D" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-05</span>
+                            <h3 class="card-title" data-i18n="mod_5_title">Build Integrity Audit</h3>
+                            <p class="card-text" data-i18n="mod_5_desc">Mods, cracks and third-party builds are how machines get borrowed. We check the files before they run, not after.</p>
+                            <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extortion Protection -->
+        <section id="extortion" class="services-section modules-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag" data-i18n="ext_tag">// 03. EXTORTION PROTECTION</div>
+                    <h2 class="section-title" data-i18n="ext_title">Extortion Protection</h2>
+                    <p class="section-description" data-i18n="ext_desc">For the moment after someone already has something of yours, and the moment before they try again.</p>
+                </div>
+
+                <div class="modules-grid modules-grid--pair">
+                    <article class="service-card module-card reveal" data-service-id="device-recovery">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="An intruder link cut off a phone while a shield takes the screen back">
+                                <defs>
+                                    <linearGradient id="e1-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="e1-glow" cx="50%" cy="32%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.34"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="e1-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#e1-bg)"/>
+                                <rect width="320" height="200" fill="url(#e1-grid)"/>
+                                <rect width="320" height="200" fill="url(#e1-glow)"/>
+                                
+                                <rect x="112" y="26" width="96" height="148" rx="18" fill="#08070A" stroke="#3A2A2E" stroke-width="2"/>
+                                <rect x="121" y="40" width="78" height="120" rx="9" fill="#141013" stroke="#1C1619"/>
+                                <path d="M160 74l26 10v22c0 18-12 27-26 35-14-8-26-17-26-35V84z" fill="rgba(255,59,59,0.14)" stroke="#FF3B3B" stroke-width="2.5"/>
+                                <path d="M150 106l7 8 15-17" fill="none" stroke="#FF3B3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M44 100h34" stroke="#FF2D2D" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+                                <path d="M96 88l14 14M110 88l-14 14" stroke="#FF2D2D" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="252" cy="70" r="2.6" fill="#FF4D4D" opacity="0.6"/>
+                                <circle cx="60" cy="152" r="2" fill="#FF3B3B" opacity="0.55"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">EXT-01</span>
+                            <h3 class="card-title" data-i18n="ext_1_title">Compromised Device Recovery</h3>
+                            <p class="card-text" data-i18n="ext_1_desc">They are still inside. We find how they got in, cut the line, change everything they touched, and hand you the evidence before we close the door.</p>
+                            <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                        </div>
+                    </article>
+
+                    <article class="service-card module-card reveal" data-service-id="intruder-capture">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A phone camera flashing while a frame captures a faceless figure">
+                                <defs>
+                                    <linearGradient id="e2-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="e2-glow" cx="50%" cy="32%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.34"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="e2-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#e2-bg)"/>
+                                <rect width="320" height="200" fill="url(#e2-grid)"/>
+                                <rect width="320" height="200" fill="url(#e2-glow)"/>
+                                
+                                <rect x="92" y="34" width="96" height="132" rx="16" fill="#08070A" stroke="#3A2A2E" stroke-width="2"/>
+                                <rect x="101" y="48" width="78" height="104" rx="8" fill="#141013" stroke="#1C1619"/>
+                                <circle cx="140" cy="72" r="10" fill="#08070A" stroke="#FF4D4D" stroke-width="2"/>
+                                <circle cx="140" cy="72" r="3.6" fill="#FF4D4D"/>
+                                <path d="M140 46v-12M116 56l-9-9M164 56l9-9" stroke="#FF7A45" stroke-width="2.6" stroke-linecap="round"/>
+                                <rect x="196" y="72" width="82" height="62" rx="7" fill="#08070A" stroke="#FF7A45" stroke-width="2"/>
+                                <circle cx="237" cy="94" r="9" fill="#2C2126"/>
+                                <path d="M220 122c0-10 7-16 17-16s17 6 17 16z" fill="#2C2126"/>
+                                <circle cx="272" cy="78" r="9" fill="#FF3B3B"/>
+                                <path d="M268 78l3 4 6-7" fill="none" stroke="#0A0709" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="56" cy="140" r="2.2" fill="#FF4D4D" opacity="0.55"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">EXT-02</span>
+                            <h3 class="card-title" data-i18n="ext_2_title">Intruder Capture</h3>
+                            <p class="card-text" data-i18n="ext_2_desc">Your device photographs every wrong hand that touches it and tells you where it is. You decide what happens next.</p>
+                            <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                        </div>
+                    </article>
+                    <article class="service-card module-card reveal" data-service-id="open-case">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A document with its middle blacked out and a red seal">
+                                <defs>
+                                    <linearGradient id="e3-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A0709"/><stop offset="1" stop-color="#170F12"/>
+                                    </linearGradient>
+                                    <radialGradient id="e3-glow" cx="50%" cy="34%" r="62%">
+                                        <stop offset="0" stop-color="#B3121F" stop-opacity="0.42"/>
+                                        <stop offset="1" stop-color="#B3121F" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="e3-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#2C2126" stroke-width="1" opacity="0.45"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#e3-bg)"/>
+                                <rect width="320" height="200" fill="url(#e3-grid)"/>
+                                <rect width="320" height="200" fill="url(#e3-glow)"/>
+                                <rect x="88" y="30" width="144" height="140" rx="8" fill="#0D0A0C" stroke="#3A2A2E" stroke-width="2"/>
+                                <rect x="106" y="50" width="76" height="9" rx="4" fill="#2C2126"/>
+                                <rect x="106" y="70" width="108" height="7" rx="3.5" fill="#1C1619"/>
+                                <rect x="106" y="84" width="94" height="7" rx="3.5" fill="#1C1619"/>
+                                <rect x="106" y="98" width="72" height="9" rx="2" fill="#050406" stroke="#3A2A2E"/>
+                                <rect x="184" y="98" width="30" height="9" rx="2" fill="#050406" stroke="#3A2A2E"/>
+                                <rect x="106" y="114" width="52" height="9" rx="2" fill="#050406" stroke="#3A2A2E"/>
+                                <rect x="106" y="130" width="66" height="7" rx="3.5" fill="#1C1619"/>
+                                <circle cx="206" cy="142" r="18" fill="rgba(179,18,31,0.22)" stroke="#B3121F" stroke-width="2"/>
+                                <path d="M206 132v12" stroke="#FF4D4D" stroke-width="2.6" stroke-linecap="round"/>
+                                <circle cx="206" cy="150" r="1.8" fill="#FF4D4D"/>
+                                <circle cx="64" cy="58" r="2.4" fill="#FF4D4D" opacity="0.6"/>
+                                <circle cx="262" cy="170" r="2" fill="#FF4D4D" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">EXT-03</span>
+                            <h3 class="card-title" data-i18n="ext_3_title">I Can't Say the Rest Here. Come to Me</h3>
+                            <p class="card-text" data-i18n="ext_3_desc">Not every job belongs on a page. If what you need is not listed, that is not a no. Bring it to a conversation and we will tell you what can be done inside the law, and what cannot.</p>
+                            <button class="card-link" data-i18n="view_service">Open Channel →</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="features-section bg-darker">
+            <div class="container">
+                <div class="section-header center">
+                    <div class="section-tag">// GROUND RULES</div>
+                    <h2 class="section-title" data-i18n="why_title">Why Dark VITRA?</h2>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-box reveal">
+                        <div class="feature-num">01</div>
+                        <h3 data-i18n="why_1_title">We Assume They Are Already In</h3>
+                        <p data-i18n="why_1_desc">Every engagement starts from the worst case: the network is compromised, the phone is mirrored, the inbox is read. We work backwards from there.</p>
+                    </div>
+                    <div class="feature-box reveal">
+                        <div class="feature-num">02</div>
+                        <h3 data-i18n="why_2_title">Nothing to Follow</h3>
+                        <p data-i18n="why_2_desc">Discretion is part of the service. What we find stays with the people who hired us.</p>
+                    </div>
+                    <div class="feature-box reveal">
+                        <div class="feature-num">03</div>
+                        <h3 data-i18n="why_3_title">One Door, One Number</h3>
+                        <p data-i18n="why_3_desc">You talk to the person doing the work. No account managers, no case numbers, no queue.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container grid-2-col">
+                <div class="about-content">
+                    <div class="section-tag">// AFTER HOURS</div>
+                    <h2 class="section-title" data-i18n="about_title">The Night Shift</h2>
+                    <p class="about-p" data-i18n="about_p1">Dark VITRA is the part of the studio that works after hours: intrusion testing, extortion response, and recovery of devices that were taken over.</p>
+                    <p class="about-p" data-i18n="about_p2">Same standard as the day shift, plus one rule: we do not take work that belongs to the police, and we do not do to other people what was done to you.</p>
+                </div>
+                <div class="skills-block">
+                    <h3 class="skills-heading" data-i18n="skills_title">Capability Index</h3>
+                    
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Offensive Security</span><span>96%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 94%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Cyber Penetration & Offensive Security</span><span>95%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 93%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Network Interception</span><span>95%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Incident Response</span><span>94%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 96%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Placeholder Anchor -->
+        <section id="contact" class="contact-anchor-section">
+            <div class="container text-center">
+                <div class="glass-card contact-card">
+                    <div class="section-tag" style="justify-content: center;">// OPEN CHANNEL</div>
+                    <h2 class="section-title" data-i18n="contact_title">Open a Channel</h2>
+                    <p data-i18n="contact_desc">Select any module to open a direct line with the lead engineer. Nothing is written down before you decide it is.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Dialog for Service Details -->
+    <div class="modal-overlay" id="service-modal" role="dialog" aria-modal="true" aria-labelledby="modal-service-name" aria-hidden="true">
+        <div class="modal-card glass-card">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close Modal">&times;</button>
+            <div class="modal-icon-badge">
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="#B3121F" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            
+            <h3 class="modal-title" id="modal-service-name">Service Direct Dispatch</h3>
+            
+            <div class="modal-body-content">
+                <p class="modal-notice-primary" data-i18n="modal_p1">We do not take this work through a form.</p>
+                <p class="modal-notice-secondary" data-i18n="modal_p2">To open a conversation, contact:</p>
+                
+                <div class="contact-direct-box">
+                    <div class="contact-row">
+                        <span class="c-label">Phone:</span>
+                        <a href="tel:01040670952" class="c-val accent-link">01040670952</a>
+                    </div>
+                    <div class="contact-row">
+                        <span class="c-label">Email:</span>
+                        <a href="mailto:sinowolf1514@gmail.com" class="c-val accent-link">sinowolf1514@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="modal-dismiss-btn" data-i18n="modal_close">Close the channel</button>
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="footer-block">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="brand-logo">
+                    <svg viewBox="0 0 100 100" width="30" height="30" class="logo-svg">
+                        <rect width="100" height="100" rx="20" fill="#141013"/>
+                        <path d="M25 30 L45 70 L65 30 L85 70" stroke="#B3121F" stroke-width="9" fill="none"/>
+                        <circle cx="85" cy="30" r="6" fill="#FF4D4D"/>
+                    </svg>
+                    <span class="brand-text">Dark VITRA</span>
+                </a>
+                <p class="footer-tagline" data-i18n="footer_tagline">Cyber operations and extortion response, after hours.</p>
+                <div class="footer-meta">
+                    <span class="dev-tag">By: Ebrahim Hossam</span>
+                </div>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#cybersecurity" data-i18n="nav_cybersecurity">Cyber Security</a></li>
+                    <li><a href="#modules" data-i18n="nav_modules">Modules</a></li>
+                    <li><a href="#about" data-i18n="nav_about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Standards</h4>
+                <ul>
+                    <li><span class="code-font">ISO/IEC 27001 Practices</span></li>
+                    <li><span class="code-font">Zero-Trust by Default</span></li>
+                    <li><span class="code-font">Evidence Chain of Custody</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>Copyright &copy; <span id="copyright-year">2026</span> Dark VITRA. All Rights Reserved.</p>
+            <span class="dev-tag-mobile">By: Ebrahim Hossam</span>
+        </div>
+    </footer>
+
+    <!-- Translations & Core JS scripts -->
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
